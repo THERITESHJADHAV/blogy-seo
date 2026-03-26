@@ -8,21 +8,25 @@ Blogy is a full-stack AI-powered blog generation and SEO optimization platform d
 
 Blogy is built to disrupt the MarTech space by putting organic traffic on autopilot:
 
-### 🧠 Core AI Engine
+### 🧠 Core AI Engine (Powered by Gemma-3-27b-it)
 - **Smart Keyword Clustering**: Automatically generates secondary, LSI, and long-tail keywords using NLP.
 - **Dynamic Outline Generation**: Creates SEO-structured H1-H4 headings and FAQ schemas.
 - **Humanized Content Writing**: Generates natural language content tailored to specific audiences and tones.
-- **GEO Optimization**: Built-in optimization for AI search engines (ChatGPT, Google Gemini, Perplexity).
+- **Robust Pipeline Execution**: Implements rate-limit retries with exponential backoff for high reliability.
 
-### 📊 SEO Validation Engine
-- Real-time scoring for keyword density (1-2% target).
-- Flesch Readability scoring.
-- Simulated AI Detection percentage.
-- Snippet readiness and internal linking suggestions.
+### 🧬 Digital Fingerprint (GEO Optimization)
+- **Extracted Entities**: Automatically identifies Organizations, Technologies, Concepts, and Places.
+- **JSON-LD Knowledge Graph**: Generates Schema.org compliant `@graph` data to map content to Generative Engines (ChatGPT, Perplexity, Gemini).
 
-### 📈 SERP & Traffic Analysis
-- **SERP Gap Analysis**: Simulates competitor headings and identifies missing topics.
-- **Traffic Prediction Model**: Estimates monthly traffic, CTR, and revenue based on keyword difficulty and search volume.
+### 📊 SEO & SERP Validation Engine
+- **Competitor Content Matrix**: Simulates SERP gap analysis against 5 top competitors.
+- **Unique Information Gain**: Computes a proprietary score measuring topics covered by you but missed by competitors (A key 2026 ranking factor).
+- Real-time scoring for keyword density (1-2% target), Flesch Readability, and simulated AI Detection percentage.
+
+### ⚡ Bento-Grid Dashboard & Utilities
+- **Zustand State Management**: High-performance Apple/Stripe-style Bento-grid UI.
+- **Stress Test Module**: Array-based FIFO queue simulating high-frequency blog generation (up to 50 keywords) with 3 parallel workers.
+- **Traffic Prediction Model**: Estimates monthly traffic based on keyword difficulty and search volume.
 
 ### 🔗 Multi-Platform Export
 - Instantly export blogs formatted for:
@@ -38,9 +42,9 @@ Blogy is built to disrupt the MarTech space by putting organic traffic on autopi
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | React 18, Vite, Tailwind CSS (Glassmorphic Dark Mode UI) |
+| **Frontend** | React 18, Vite, Tailwind CSS (Glassmorphic Bento-Grid UI), Zustand State Management |
 | **Backend** | Node.js, Express.js |
-| **AI Model** | Google Gemini 2.0 API (`@google/generative-ai`) |
+| **AI Model** | Gemma 3 27B IT API (`@google/generative-ai` model: `gemma-3-27b-it`) |
 | **Database** | Lightweight JSON File Storage (No native dependencies) |
 | **Icons** | Lucide React |
 
@@ -48,15 +52,17 @@ Blogy is built to disrupt the MarTech space by putting organic traffic on autopi
 
 ## 📸 Screenshots
 
-| Dashboard & Stats | Blog Generation |
+| Dashboard (Bento-Grid) | Generate Blog |
 | :---: | :---: |
-| ![Dashboard](docs/screenshots/dashboard.png) *View system-wide SEO metrics and recent blogs* | ![Generate](docs/screenshots/generate.png) *Input keywords and watch the 4-stage AI pipeline run* |
+| <img src="client/public/docs/dashboard_bento_grid_1774524462177.png" width="400"/> | <img src="client/public/docs/media__1774525029275.png" width="400"/> |
 
-| SEO Analysis | Multi-Platform Export |
+| Knowledge Graph & Entities | Content Matrix & Info Gain |
 | :---: | :---: |
-| ![Analysis](docs/screenshots/analysis.png) *Detailed breakdown of keyword density and SERP gaps* | ![Export](docs/screenshots/export.png) *Convert to Medium, LinkedIn, WordPress, and more* |
+| <img src="client/public/docs/knowledge_graph_tab_empty_1774524510957.png" width="400"/> | <img src="client/public/docs/seo_analysis_page_top_1774524525804.png" width="400"/> |
 
-*(Note: To add screenshots, take pictures of the running app and place them in the `docs/screenshots/` repository folder)*
+| Stress Test Mode | Multi-Platform Export |
+| :---: | :---: |
+| <img src="client/public/docs/stress_test_page_1774524594031.png" width="400"/> | <img src="client/public/docs/export_page_1774524754655.png" width="400"/> |
 
 ---
 
