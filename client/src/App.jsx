@@ -7,6 +7,7 @@ import Analysis from './pages/Analysis';
 import Export from './pages/Export';
 import Traffic from './pages/Traffic';
 import Features from './pages/Features';
+import StressTest from './pages/StressTest';
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
               <Route path="/export" element={<Export />} />
               <Route path="/traffic" element={<Traffic />} />
               <Route path="/features" element={<Features />} />
+              <Route path="/stress-test" element={<StressTest />} />
             </Routes>
           </div>
         </main>

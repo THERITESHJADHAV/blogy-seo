@@ -8,6 +8,7 @@ const navItems = [
   { path: '/analysis', label: 'SEO Analysis', icon: BarChart3 },
   { path: '/export', label: 'Export', icon: Share2 },
   { path: '/traffic', label: 'Traffic', icon: TrendingUp },
+  { path: '/stress-test', label: 'Stress Test', icon: Zap },
   { path: '/features', label: 'Features', icon: Lightbulb },
 ];
 

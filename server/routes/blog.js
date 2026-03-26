@@ -54,6 +54,7 @@ router.post('/generate', async (req, res) => {
       primary_keyword: primaryKeyword,
       keywords_data: result.keywordsData,
       seo_data: { ...result.seoData, analysis: seoAnalysis, linking: linkingData },
+      knowledge_graph: result.knowledgeGraph || null,
       serp_data: serpData,
       target_audience: targetAudience,
       blog_intent: blogIntent,

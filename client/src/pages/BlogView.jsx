@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Download, Share2, Target, Eye, Brain, Zap, Link2, FileText, Tag } from 'lucide-react';
+import { ArrowLeft, Download, Share2, Target, Eye, Brain, Zap, Link2, FileText, Tag, Globe } from 'lucide-react';
 import { getBlog } from '../services/api';
 import ScoreCard from '../components/ScoreCard';
 import ReactMarkdown from 'react-markdown';
@@ -46,6 +46,7 @@ export default function BlogView() {
     { key: 'content', label: 'Content', icon: FileText },
     { key: 'seo', label: 'SEO Report', icon: Target },
     { key: 'keywords', label: 'Keywords', icon: Tag },
+    { key: 'knowledge', label: 'Knowledge Graph', icon: Globe },
   ];
 
   return (
@@ -183,6 +184,67 @@ export default function BlogView() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {activeTab === 'knowledge' && (
+        <div className="space-y-6">
+          {/* Entity Cards */}
+          <div className="glass-card p-6">
+            <h3 className="text-sm font-semibold text-white mb-4">🧬 Extracted Entities ({blog.knowledge_graph?.stats?.totalEntities || 0})</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {(blog.knowledge_graph?.entities || []).slice(0, 15).map((entity, i) => (
+                <div key={i} className="p-3 rounded-lg bg-white/5 flex items-center justify-between">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                      entity.type === 'Organization' ? 'bg-blue-500/20 text-blue-400' :
+                      entity.type === 'Technology' ? 'bg-purple-500/20 text-purple-400' :
+                      entity.type === 'Concept' ? 'bg-emerald-500/20 text-emerald-400' :
+                      entity.type === 'Place' ? 'bg-amber-500/20 text-amber-400' :
+                      'bg-pink-500/20 text-pink-400'
+                    }`}>{entity.type}</span>
+                    <span className="text-xs text-white font-medium truncate">{entity.name}</span>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="text-[10px] text-gray-500">{entity.mentions}x</span>
+                    <div className="w-12 bg-white/5 rounded-full h-1.5">
+                      <div className="h-full bg-brand-500 rounded-full" style={{ width: `${entity.relevance * 100}%` }} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Stats */}
+          {blog.knowledge_graph?.stats && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="glass-card p-4 text-center">
+                <p className="text-2xl font-display font-bold text-white">{blog.knowledge_graph.stats.totalEntities}</p>
+                <p className="text-[10px] text-gray-400">Total Entities</p>
+              </div>
+              <div className="glass-card p-4 text-center">
+                <p className="text-2xl font-display font-bold text-brand-400">{blog.knowledge_graph.stats.entityTypes?.length || 0}</p>
+                <p className="text-[10px] text-gray-400">Entity Types</p>
+              </div>
+              <div className="glass-card p-4 text-center">
+                <p className="text-2xl font-display font-bold text-emerald-400">{blog.knowledge_graph.stats.coverage}%</p>
+                <p className="text-[10px] text-gray-400">Coverage</p>
+              </div>
+              <div className="glass-card p-4 text-center">
+                <p className="text-2xl font-display font-bold text-purple-400">{blog.knowledge_graph.jsonld?.['@graph']?.length || 0}</p>
+                <p className="text-[10px] text-gray-400">Graph Nodes</p>
+              </div>
+            </div>
+          )}
+
+          {/* JSON-LD Output */}
+          <div className="glass-card p-6">
+            <h3 className="text-sm font-semibold text-white mb-4">📋 JSON-LD Schema (Knowledge Graph)</h3>
+            <pre className="p-4 rounded-lg bg-surface-900 text-xs text-emerald-300 overflow-x-auto max-h-96 overflow-y-auto whitespace-pre-wrap">
+              {JSON.stringify(blog.knowledge_graph?.jsonld || {}, null, 2)}
+            </pre>
+          </div>
         </div>
       )}
     </div>

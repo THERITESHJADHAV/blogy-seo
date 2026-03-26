@@ -1,4 +1,5 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { generateKnowledgeGraph } = require('./knowledgeGraph');
 require('dotenv').config();
 
 const DEMO_MODE = !process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'your_gemini_api_key_here';
@@ -278,6 +279,15 @@ async function runFullPipeline(input) {
   console.log('🔍 Stage 4: SEO & GEO Optimization...');
   const seoData = await optimizeSEO(content, outline, keywordsData);
 
+  // Stage 5
+  console.log('🧬 Stage 5: Knowledge Graph Generation...');
+  const knowledgeGraph = generateKnowledgeGraph(
+    content,
+    primaryKeyword,
+    outline.title,
+    seoData.meta_description || outline.meta_description
+  );
+
   console.log('✅ Pipeline complete!\n');
 
   return {
@@ -288,6 +298,7 @@ async function runFullPipeline(input) {
     keywordsData,
     outline,
     seoData,
+    knowledgeGraph,
     wordCount: content.split(/\s+/).length
   };
 }

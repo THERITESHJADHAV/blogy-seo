@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { analyzeContent } = require('../ai/seoValidator');
-const { analyzeSERPGap } = require('../ai/serpAnalysis');
+const { analyzeSERPGap, compareOutlines } = require('../ai/serpAnalysis');
 const { predictTraffic } = require('../ai/trafficPredictor');
 const { generateLinkingSuggestions } = require('../ai/linkingEngine');
 
@@ -51,6 +51,18 @@ router.post('/linking', (req, res) => {
     res.json(suggestions);
   } catch (error) {
     res.status(500).json({ error: 'Linking analysis failed', details: error.message });
+  }
+});
+
+// Content Matrix — Competitor outline comparison with Unique Information Gain
+router.post('/content-matrix', (req, res) => {
+  try {
+    const { keyword, userOutline } = req.body;
+    if (!keyword) return res.status(400).json({ error: 'Keyword is required' });
+    const matrix = compareOutlines(userOutline || null, keyword);
+    res.json(matrix);
+  } catch (error) {
+    res.status(500).json({ error: 'Content matrix analysis failed', details: error.message });
   }
 });
 

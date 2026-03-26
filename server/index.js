@@ -6,6 +6,7 @@ const db = require('./db');
 const blogRoutes = require('./routes/blog');
 const seoRoutes = require('./routes/seo');
 const exportRoutes = require('./routes/export');
+const stressRoutes = require('./routes/stress');
 const { DEMO_MODE } = require('./ai/pipeline');
 const { v4: uuidv4 } = require('uuid');
 const { analyzeContent } = require('./ai/seoValidator');
@@ -21,6 +22,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use('/api/blogs', blogRoutes);
 app.use('/api/seo', seoRoutes);
 app.use('/api/export', exportRoutes);
+app.use('/api/stress', stressRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -386,5 +388,8 @@ app.listen(PORT, () => {
   console.log(`   POST /api/seo/analyze     - Analyze content SEO`);
   console.log(`   POST /api/seo/serp-gap    - SERP gap analysis`);
   console.log(`   POST /api/seo/traffic     - Traffic prediction`);
-  console.log(`   POST /api/export/:platform - Export to platform\n`);
+  console.log(`   POST /api/seo/content-matrix - Content matrix analysis`);
+  console.log(`   POST /api/export/:platform - Export to platform`);
+  console.log(`   POST /api/stress/start    - Start stress test`);
+  console.log(`   GET  /api/stress/status   - Stress test status\n`);
 });
